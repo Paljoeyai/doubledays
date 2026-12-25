@@ -1,0 +1,62 @@
+<header><div class="wrap"><h1>Edit DoubleDays</h1><a href="/" target="_blank">See the page</a></div></header>
+<div class="wrap">
+<h2>Goods</h2>
+<p class="hint">These show on the page in this order.</p>
+<div id="items"></div>
+<button id="add" type="button">Add an item</button>
+<h2>Page words</h2>
+<p class="hint">Leave a box empty and it stays off the page.</p>
+<label>Tagline under the name<input id="tagline" maxlength="40"></label>
+<label>Headline<input id="headline" maxlength="140"></label>
+<label>Message, like this week's news<textarea id="message" maxlength="1200"></textarea></label>
+<h2>How to order</h2>
+<label>Ordering and pickup details<textarea id="how" maxlength="1200"></textarea></label>
+<label>Phone for calls or texts<input id="phone" type="tel" maxlength="40"></label>
+<label>Email<input id="email" type="email" maxlength="120"></label>
+<label>Instagram name<input id="instagram" maxlength="60" autocapitalize="none"></label>
+<form method="post" action="/admin/logout" style="margin-top:2.5rem"><button>Sign out</button></form>
+</div>
+<div class="bar"><div class="wrap"><span id="msg" role="status"></span><button id="save" class="main" type="button">Save changes</button></div></div>
+<template id="t"><div class="item">
+<div class="two"><label>Item<input data-k="name" maxlength="80"></label><label>Price<input data-k="price" maxlength="20" placeholder="$"></label></div>
+<label>Description<textarea data-k="note" maxlength="300" rows="2"></textarea></label>
+<fieldset><legend>Status</legend>
+<label><input type="radio" value="on"><span>For sale</span></label>
+<label><input type="radio" value="out"><span>Sold out</span></label>
+<label><input type="radio" value="hidden"><span>Hidden</span></label></fieldset>
+<div class="acts"><button type="button" data-a="up">Move up</button><button type="button" data-a="down">Move down</button><button type="button" class="del" data-a="del">Remove</button></div>
+</div></template>
+<script>
+const data={{data}},$=id=>document.getElementById(id),box=$('items'),fields=['tagline','headline','message','how','phone','email','instagram'];
+let dirty=false,n=0;
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const touch=()=>{dirty=true;say('Not saved yet')};
+function ends(){[...box.children].forEach((e,i,a)=>{e.querySelector('[data-a=up]').disabled=!i;e.querySelector('[data-a=down]').disabled=i===a.length-1})}
+function add(it){
+ const e=$('t').content.firstElementChild.cloneNode(true),id='s'+n++;
+ e.querySelectorAll('[data-k]').forEach(f=>f.value=it[f.dataset.k]||'');
+ e.dataset.status=it.status||'on';
+ e.querySelectorAll('[type=radio]').forEach(r=>{r.name=id;r.checked=r.value===e.dataset.status;r.onchange=()=>e.dataset.status=r.value});
+ e.onclick=v=>{const b=v.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='del'){const nm=e.querySelector('[data-k=name]').value.trim();if(nm&&!confirm('Remove '+nm+'?'))return;e.remove()}
+  if(a==='up'&&e.previousElementSibling)box.insertBefore(e,e.previousElementSibling);
+  if(a==='down'&&e.nextElementSibling)box.insertBefore(e.nextElementSibling,e);
+  ends();touch()};
+ box.append(e);ends();return e}
+(data.items.length?data.items:[{}]).forEach(add);
+fields.forEach(k=>$(k).value=data[k]||'');
+document.addEventListener('input',touch);
+$('add').onclick=()=>{add({}).querySelector('input').focus();touch()};
+$('save').onclick=async()=>{
+ const out={items:[...box.children].map(e=>{const o={status:e.dataset.status};e.querySelectorAll('[data-k]').forEach(f=>o[f.dataset.k]=f.value.trim());return o})};
+ if(out.items.some(i=>!i.name&&(i.price||i.note)))return say('One item needs a name.',true);
+ fields.forEach(k=>out[k]=$(k).value.trim());
+ $('save').disabled=true;say('Saving');dirty=false;
+ try{const r=await fetch('/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(out)});
+  if(r.status===401){dirty=true;say('You were signed out. Open this page in a new tab, sign in, then save here.',true)}
+  else if(!r.ok)throw 0;
+  else if(!dirty)say('Saved. The page updates within a minute.')}
+ catch(x){dirty=true;say('Not saved. Check your connection and try again.',true)}
+ $('save').disabled=false};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+</script>

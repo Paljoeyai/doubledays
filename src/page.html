@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleDays craft bakery</title>
+<meta name="description" content="{{headline}}">
+<meta property="og:title" content="DoubleDays craft bakery">
+<meta property="og:description" content="{{headline}}">
+<meta property="og:image" content="{{origin}}/og.jpg">
+<meta name="theme-color" content="#1c4753">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/cardo.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Bitter;src:url(/bitter.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:Cardo;src:url(/cardo.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Cardo;src:url(/cardo-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+:root{--wall:#1c4753;--wall-deep:#153842;--stencil:#d8cfa6;--flour:#fdf3da;--poppy:#a92f1b;--marigold:#eab04a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Bitter,Georgia,serif;background:var(--wall);color:var(--flour);font-size:1.0625rem;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:4px}
+.kitchen{position:relative;container-type:inline-size;overflow:hidden;background:#dfcaaf}
+.kitchen img{display:block;width:100%;height:auto}
+.label{position:absolute;left:6.6cqw;top:8.7cqw;width:76cqw;padding:1.17cqw;background:var(--wall);text-align:center}
+.label>div{border:max(1.5px,.42cqw) solid var(--marigold);padding:max(2px,.5cqw)}
+.label>div>div{border:max(1px,.17cqw) solid var(--marigold);padding:1.3cqw 2cqw 1.5cqw}
+h1{font-family:Cardo,Georgia,serif;font-size:11.2cqw;font-weight:700;line-height:1.12;letter-spacing:.03em;white-space:nowrap;color:var(--marigold)}
+.tag{font-family:Cardo,Georgia,serif;font-style:italic;font-size:4.5cqw;line-height:1.2;letter-spacing:.02em;margin-top:.2cqw}
+h1 span{font-size:.7em;text-transform:uppercase;letter-spacing:.043em}
+main{padding:2.25rem 1.375rem 0}
+.stencil{display:block;width:100%;width:round(down,100%,132px);height:44px;color:var(--stencil);opacity:.75}
+.headline{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance;margin-top:1.5rem;max-width:24ch}
+.message{margin-top:.9rem;max-width:56ch;white-space:pre-line}
+h2{font-size:1.25rem;font-weight:700;color:var(--marigold);line-height:1.3}
+.goods{margin-top:2.75rem}
+.goods ul{list-style:none;padding:0;margin-top:.5rem}
+.goods li{display:grid;grid-template-columns:1fr auto;column-gap:1.25rem;padding:1.05rem 0;border-top:2px solid #3b6771}
+.goods li:first-child{border-top:0}
+.name{font-size:1.5rem;font-weight:800;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+.price{font-size:1.25rem;font-weight:600;line-height:1.45;font-variant-numeric:tabular-nums}
+.note{grid-column:1/-1;margin-top:.25rem;max-width:52ch;color:#e6dfc6}
+.out .name{text-decoration:line-through;text-decoration-thickness:2px}
+.out .name,.out .price,.out .note{color:#b3c0b4}
+.empty{margin-top:.75rem;font-size:1.25rem;line-height:1.45;max-width:32ch}
+.order{margin:2.75rem -1.375rem 0;padding:2rem 1.375rem 2.5rem;background:var(--poppy)}
+.order h2{color:var(--flour);font-size:1.5rem;font-weight:800}
+.order p{margin-top:.6rem;max-width:52ch;white-space:pre-line}
+.ways{list-style:none;padding:0;margin-top:1rem}
+.ways a{display:inline-block;padding:.4rem 0;font-size:1.1875rem;font-weight:700;overflow-wrap:anywhere}
+.end{height:2.75rem}
+@media(min-width:860px){
+ body{display:grid;grid-template-columns:min(75vh,46vw) minmax(0,1fr)}
+ .kitchen{position:sticky;top:0;height:100vh}
+ .kitchen img{height:100%;object-fit:cover;object-position:50% 0}
+ main{padding:3.5rem clamp(2.5rem,5vw,5.5rem) 0;min-height:100vh;display:flex;flex-direction:column}
+ main>*{width:100%;max-width:44rem}
+ .name{font-size:1.875rem}.price{font-size:1.5rem}
+ .order{margin:3rem 0 0;padding:2rem 2rem 2.25rem}
+ .end{height:3.5rem;flex:none}
+}
+</style>
+</head>
+<body>
+<header class="kitchen">
+<img src="/kitchen.webp" width="864" height="1152" alt="Illustration of two smiling bakers in a teal kitchen, one in a flowered apron holding a whisk, with fruit, walnuts and flour on the counter.">
+<div class="label"><div><div><h1>D<span>ouble</span>D<span>ays</span></h1>{{tagline}}</div></div></div>
+</header>
+<main>
+<svg class="stencil" aria-hidden="true"><defs><pattern id="s" width="132" height="44" patternUnits="userSpaceOnUse"><g fill="currentColor"><g id="f"><ellipse cx="22" cy="12" rx="4" ry="7"/><ellipse cx="22" cy="32" rx="4" ry="7"/><ellipse cx="12" cy="22" rx="7" ry="4"/><ellipse cx="32" cy="22" rx="7" ry="4"/></g><circle cx="22" cy="22" r="3"/><rect x="44" y="21" width="84" height="2"/><g id="l"><ellipse cx="58" cy="14" rx="8" ry="3.4" transform="rotate(35 58 14)"/><ellipse cx="58" cy="30" rx="8" ry="3.4" transform="rotate(-35 58 30)"/></g><use href="#l" x="20"/><use href="#l" x="40"/><use href="#l" x="60"/></g></pattern></defs><rect width="100%" height="44" fill="url(#s)"/></svg>
+<p class="headline">{{headline}}</p>
+{{message}}
+<section class="goods" aria-labelledby="g"><h2 id="g">What we're baking</h2>
+{{goods}}
+</section>
+{{order}}
+<div class="end"></div>
+</main>
+</body>
+</html>

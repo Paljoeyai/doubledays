@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit DoubleDays</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bitter;src:url(/bitter.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--wall:#1c4753;--poppy:#a92f1b;--line:#a9bbbd}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font-family:Bitter,Georgia,serif;background:#e4ecea;color:#17343c;font-size:1rem;line-height:1.5;padding-bottom:7rem}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1rem}
+header{background:var(--wall);color:#fdf3da;padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+h1{font-size:1.375rem;font-weight:800}header a{color:inherit}
+h2{font-size:1.25rem;font-weight:800;margin:2rem 0 .25rem}
+.hint{color:#3c5960;margin-bottom:.9rem}
+label{display:block;font-weight:600;font-size:.9375rem;margin-top:.75rem}
+input,textarea{display:block;width:100%;margin-top:.25rem;padding:.65rem .75rem;font:inherit;font-size:1rem;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:4px}
+textarea{resize:vertical;min-height:4.25rem}
+:focus-visible{outline:3px solid #d08a12;outline-offset:2px}
+.item{background:#f7faf9;border-left:6px solid var(--wall);padding:.5rem 1rem 1rem;margin-bottom:.9rem}
+.item[data-status=out]{border-color:#c98a1b}.item[data-status=hidden]{border-color:#9aa9ab}
+.two{display:grid;grid-template-columns:1fr 6.5rem;gap:.75rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+fieldset{border:0;padding:0;display:flex;margin-top:.9rem}
+fieldset label{margin:0;flex:1}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset span{display:block;text-align:center;padding:.6rem .25rem;background:#fff;border:1.5px solid var(--line);margin-left:-1.5px;cursor:pointer}
+fieldset label:first-of-type span{margin-left:0}
+fieldset input:checked+span{background:var(--wall);border-color:var(--wall);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid #d08a12;outline-offset:2px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:700;min-height:44px;padding:.5rem 1rem;border-radius:4px;border:1.5px solid var(--wall);background:transparent;color:var(--wall);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.bar .main{white-space:nowrap;flex:none}
+.acts button{padding:.5rem .7rem}
+.main{background:var(--poppy);border-color:var(--poppy);color:#fff}
+.del{border-color:transparent;color:var(--poppy);margin-left:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:.9rem;align-items:center;justify-content:space-between}
+#msg{font-weight:600;font-size:.9375rem}.bad{color:var(--poppy)}
+.login{max-width:22rem;margin:18vh auto 0;padding:0 1.25rem}.login button{margin-top:1rem;width:100%}
+.login h1{font-size:1.75rem}
+</style>
+</head>
+<body>
+{{body}}
+</body>
+</html>

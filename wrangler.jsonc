@@ -1,0 +1,11 @@
+{
+  "name": "doubledays",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "keep_vars": true,
+  "workers_dev": true,
+  // Storage for the goods list. It lives in Cloudflare KV under the name doubledays.
+  "kv_namespaces": [{ "binding": "GOODS", "id": "7f2e20c3e30b4db596d95dab9393f1f6" }],
+  // Cloudflare creates the DNS record for this address.
+  "routes": [{ "pattern": "doubledays.rootable.io", "custom_domain": true }]
+}
