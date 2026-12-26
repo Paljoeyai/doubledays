@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu Epilogue, DoubleDays craft bakery</title>
+<meta name="description" content="Recipes from past DoubleDays menus.">
+<meta property="og:title" content="DoubleDays Menu Epilogue">
+<meta property="og:description" content="Recipes from past DoubleDays menus.">
+<meta property="og:image" content="{{origin}}/og.jpg">
+<meta name="theme-color" content="#1c4753">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/cardo.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Bitter;src:url(/bitter.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:Cardo;src:url(/cardo.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Cardo;src:url(/cardo-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+:root{--wall:#1c4753;--stencil:#d8cfa6;--flour:#fdf3da;--poppy:#a92f1b;--marigold:#eab04a;--paint:#eadfc4;--paint-dark:#c9b991;--ink:#17343c;--manila:#e6bf78}
+*{box-sizing:border-box;margin:0}
+body{font-family:Bitter,Georgia,serif;background:var(--wall);color:var(--flour);font-size:1.0625rem;line-height:1.55;-webkit-text-size-adjust:100%;padding:1.5rem 1rem 4rem}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto}
+.back{display:inline-block;padding:.6rem 0;font-weight:600}
+h1{font-size:clamp(2.25rem,1.6rem + 3.4vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--marigold);margin-top:1.25rem}
+.lead{font-size:1.1875rem;line-height:1.45;margin-top:.6rem;max-width:34ch}
+.cabinet{margin-top:2rem;background:var(--paint);padding:.9rem;border-top:14px solid #7c4f28;box-shadow:0 14px 0 -4px #0f2a32}
+.drawer{background:var(--paint);border:2px solid var(--paint-dark)}
+.drawer+.drawer{margin-top:.7rem}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.front{position:relative;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.25rem 1rem 1.35rem;color:var(--ink)}
+.front:hover .pull{transform:translateY(3px)}
+.plate{border:3px solid #a9772a;background:#fffaf0;padding:.35rem 1.1rem;font-family:Cardo,Georgia,serif;font-weight:700;font-size:1.4375rem;line-height:1.25;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.pull{width:6.5rem;height:1.5rem;border-radius:0 0 3.25rem 3.25rem;background:linear-gradient(#d49b3e,#8f6120);border-top:4px solid #f0c674;transition:transform .15s}
+.count{font-size:.9375rem;font-weight:600}
+.drawer[open]{border-color:#0f2a32}
+.drawer[open] .front{box-shadow:0 10px 14px -4px #0007;z-index:1}
+.inside{background:#0f2a32;padding:1.4rem .8rem 1rem;box-shadow:inset 0 12px 14px -6px #000a}
+.drawer[open] .inside{animation:slide .28s ease-out}
+@keyframes slide{from{opacity:0;transform:translateY(-14px)}}
+.folder{color:var(--ink)}
+.folder+.folder{margin-top:.55rem}
+.folder>summary{display:block}
+.tab{display:block;width:max-content;max-width:76%;background:var(--manila);padding:.6rem 1.1rem .45rem;border-radius:9px 9px 0 0;font-size:1.125rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.folder:nth-child(3n+2) .tab{margin-left:12%}
+.folder:nth-child(3n) .tab{margin-left:24%}
+.edge{display:block;height:.9rem;background:var(--manila);border-radius:0 5px 0 0}
+.folder>summary:hover .tab,.folder>summary:hover .edge,.folder[open]>summary .tab,.folder[open]>summary .edge{background:#f0d096}
+.folder[open]>div{background:#f0d096;padding:.1rem .7rem .8rem}
+.card{background:#fffdf6;padding:1.25rem 1.15rem 1.5rem;border-top:0;animation:slide .22s ease-out}
+.card h3{font-family:Cardo,Georgia,serif;font-size:1.75rem;line-height:1.15;color:var(--poppy);padding-bottom:.55rem;border-bottom:2px solid var(--poppy);overflow-wrap:anywhere}
+.when{margin-top:.6rem;font-weight:600;color:#3c5960}
+.about{margin-top:.6rem;white-space:pre-line}
+.card h4{font-size:1.125rem;font-weight:800;margin-top:1.25rem}
+.card ul,.card ol{padding-left:1.35rem;margin-top:.35rem}
+.card li{padding:.2rem 0;overflow-wrap:anywhere}
+.card ol li::marker{font-weight:800;color:var(--poppy)}
+.empty{color:var(--ink);font-size:1.1875rem;padding:1.6rem 1rem;text-align:center;border:2px solid var(--paint-dark)}
+@media(min-width:700px){body{padding-top:2.25rem}.cabinet{padding:1.4rem}.inside{padding:1.6rem 1.5rem 1.4rem}.card{padding:1.75rem 2rem 2rem}.card .cols{display:grid;grid-template-columns:2fr 3fr;gap:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000;padding:0}.back,.lead,h1,.front,.folder>summary,.drawer:not([open]),.folder:not([open]){display:none}.cabinet,.drawer,.inside,.folder[open]>div{background:none;border:0;padding:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">Back to today's menu</a>
+<main>
+<h1>Menu Epilogue</h1>
+<p class="lead">Recipes from past menus. Open a drawer, then pull a folder.</p>
+<div class="cabinet">
+{{drawers}}
+</div>
+</main>
+</div>
+</body>
+</html>

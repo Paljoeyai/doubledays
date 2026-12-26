@@ -15,6 +15,10 @@ Go to `/admin` and sign in. Add items, set prices, mark items sold out or hidden
 
 To sign everyone out, change `ADMIN_PASSWORD`.
 
+## Menu Epilogue
+
+Past recipes live at https://doubledays.rootable.io/epilogue. Edit them at `/admin/epilogue`. Recipes with the same drawer name share a drawer. In `/admin`, "Copy to Epilogue" starts a recipe from a menu item.
+
 ## Change the design
 
 Edit the files in `src`, run `python3 src/build.py`, then commit. Do not edit `worker.js` by hand.

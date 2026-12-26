@@ -1,0 +1,69 @@
+<style>
+.item>summary{cursor:pointer;font-weight:700;font-size:1.0625rem;padding:.45rem 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary small{font-weight:600;font-size:.875rem;color:#3c5960;text-align:right}
+.steps{min-height:9rem}
+</style>
+<header><div class="wrap"><h1>Menu Epilogue</h1><nav><a href="/admin">Edit the menu</a>&ensp; <a href="/epilogue" target="_blank">See the cabinet</a></nav></div></header>
+<div class="wrap">
+<h2>Recipes</h2>
+<p class="hint">Recipes with the same drawer name share a drawer. Tap a recipe to open it.</p>
+<button id="add" type="button" class="main" style="margin-bottom:1rem">Add a recipe</button>
+<div id="items"></div>
+<form method="post" action="/admin/logout" style="margin-top:2.5rem"><button>Sign out</button></form>
+</div>
+<div class="bar"><div class="wrap"><span id="msg" role="status"></span><button id="save" class="main" type="button">Save changes</button></div></div>
+<datalist id="drawers"></datalist>
+<template id="t"><details class="item">
+<summary><span></span><small></small></summary>
+<label>Recipe name<input data-k="name" maxlength="100"></label>
+<label>Drawer, like Christmas or Breads<input data-k="drawer" maxlength="40" list="drawers"></label>
+<label>When it was on the menu<input data-k="when" maxlength="60" placeholder="December 2026"></label>
+<label>About this recipe<textarea data-k="note" maxlength="600" rows="2"></textarea></label>
+<label>Ingredients, one per line<textarea data-k="ingredients" class="steps" maxlength="4000"></textarea></label>
+<label>Steps, one per line<textarea data-k="steps" class="steps" maxlength="8000"></textarea></label>
+<fieldset><legend>Status</legend>
+<label><input type="radio" value="on"><span>In the cabinet</span></label>
+<label><input type="radio" value="hidden"><span>Hidden</span></label></fieldset>
+<div class="acts"><button type="button" data-a="up">Move up</button><button type="button" data-a="down">Move down</button><button type="button" class="del" data-a="del">Remove</button></div>
+</details></template>
+<script>
+const data={{data}},$=id=>document.getElementById(id),box=$('items');
+let dirty=false,n=0;
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const touch=()=>{dirty=true;say('Not saved yet')};
+const val=(e,k)=>e.querySelector('[data-k='+k+']').value.trim();
+function title(e){e.querySelector('summary span').textContent=val(e,'name')||'New recipe';e.querySelector('summary small').textContent=(val(e,'drawer')||'Recipes')+(e.dataset.status==='hidden'?', hidden':'')}
+function ends(){const a=[...box.children];a.forEach((e,i)=>{e.querySelector('[data-a=up]').disabled=!i;e.querySelector('[data-a=down]').disabled=i===a.length-1;title(e)});
+ $('drawers').replaceChildren(...[...new Set(a.map(e=>val(e,'drawer')).filter(Boolean))].map(v=>new Option(v,v)))}
+function add(it,top){
+ const e=$('t').content.firstElementChild.cloneNode(true),id='s'+n++;
+ e.querySelectorAll('[data-k]').forEach(f=>f.value=it[f.dataset.k]||'');
+ e.dataset.status=it.status||'on';
+ e.querySelectorAll('[type=radio]').forEach(r=>{r.name=id;r.checked=r.value===e.dataset.status;r.onchange=()=>{e.dataset.status=r.value;title(e)}});
+ e.oninput=()=>title(e);e.onchange=ends;
+ e.onclick=v=>{const b=v.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='del'){const nm=val(e,'name');if(nm&&!confirm('Remove '+nm+'?'))return;e.remove()}
+  if(a==='up'&&e.previousElementSibling)box.insertBefore(e,e.previousElementSibling);
+  if(a==='down'&&e.nextElementSibling)box.insertBefore(e.nextElementSibling,e);
+  ends();touch()};
+ top?box.prepend(e):box.append(e);ends();return e}
+function fresh(it){const e=add(it,true);e.open=true;e.scrollIntoView({block:'center'});touch();return e}
+data.recipes.forEach(r=>add(r));
+document.addEventListener('input',touch);
+$('add').onclick=()=>fresh({}).querySelector('input').focus();
+const from=new URLSearchParams(location.hash.slice(1));
+if(from.get('name')){history.replaceState(null,'',location.pathname);fresh({name:from.get('name'),note:from.get('note')||'',when:new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'})})}
+$('save').onclick=async()=>{
+ const all=[...box.children],out={recipes:all.map(e=>{const o={status:e.dataset.status};e.querySelectorAll('[data-k]').forEach(f=>o[f.dataset.k]=f.value.trim());return o})};
+ const bad=out.recipes.findIndex(i=>!i.name&&(i.note||i.ingredients||i.steps));
+ if(bad>=0){all[bad].open=true;all[bad].querySelector('input').focus();return say('This recipe needs a name.',true)}
+ $('save').disabled=true;say('Saving');dirty=false;
+ try{const r=await fetch('/admin/epilogue/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(out)});
+  if(r.status===401){dirty=true;say('You were signed out. Open this page in a new tab, sign in, then save here.',true)}
+  else if(!r.ok)throw 0;
+  else if(!dirty)say('Saved. The cabinet updates within a minute.')}
+ catch(x){dirty=true;say('Not saved. Check your connection and try again.',true)}
+ $('save').disabled=false};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+</script>

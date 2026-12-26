@@ -1,4 +1,4 @@
-<header><div class="wrap"><h1>Edit DoubleDays</h1><a href="/" target="_blank">See the page</a></div></header>
+<header><div class="wrap"><h1>Edit DoubleDays</h1><nav><a href="/admin/epilogue">Menu Epilogue</a>&ensp; <a href="/" target="_blank">See the page</a></nav></div></header>
 <div class="wrap">
 <h2>Goods</h2>
 <p class="hint">These show on the page in this order.</p>
@@ -24,7 +24,7 @@
 <label><input type="radio" value="on"><span>For sale</span></label>
 <label><input type="radio" value="out"><span>Sold out</span></label>
 <label><input type="radio" value="hidden"><span>Hidden</span></label></fieldset>
-<div class="acts"><button type="button" data-a="up">Move up</button><button type="button" data-a="down">Move down</button><button type="button" class="del" data-a="del">Remove</button></div>
+<div class="acts"><button type="button" data-a="up">Move up</button><button type="button" data-a="down">Move down</button><button type="button" data-a="file">Copy to Epilogue</button><button type="button" class="del" data-a="del">Remove</button></div>
 </div></template>
 <script>
 const data={{data}},$=id=>document.getElementById(id),box=$('items'),fields=['tagline','headline','message','how','phone','email','instagram'];
@@ -38,6 +38,7 @@ function add(it){
  e.dataset.status=it.status||'on';
  e.querySelectorAll('[type=radio]').forEach(r=>{r.name=id;r.checked=r.value===e.dataset.status;r.onchange=()=>e.dataset.status=r.value});
  e.onclick=v=>{const b=v.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='file'){const v=k=>e.querySelector('[data-k='+k+']').value.trim();if(!v('name'))return say('Name this item first.',true);location='/admin/epilogue#'+new URLSearchParams({name:v('name'),note:v('note')});return}
   if(a==='del'){const nm=e.querySelector('[data-k=name]').value.trim();if(nm&&!confirm('Remove '+nm+'?'))return;e.remove()}
   if(a==='up'&&e.previousElementSibling)box.insertBefore(e,e.previousElementSibling);
   if(a==='down'&&e.nextElementSibling)box.insertBefore(e.nextElementSibling,e);
